@@ -167,14 +167,15 @@ def get_stocks():
 
 if __name__ == "__main__":
     assistant = ChatbotAssistant('intents.json', function_mappings={'stocks': get_stocks})
-    # assistant.parse_intents()
-    # assistant.prepare_data()
-    # assistant.train_model(batch_size=8, learning_rate=0.001, epochs=1000)
+    if (os.file.exists('chatbot_model.pth')):
+        assistant.parse_intents()
+        assistant.load_model('chatbot_model.pth', 'model_dimensions.json')
+    else:
+        assistant.parse_intents()
+        assistant.prepare_data()
+        assistant.train_model(batch_size=8, learning_rate=0.001, epochs=1000)
 
-    # assistant.save_model('chatbot_model.pth', 'model_dimensions.json')
-
-    assistant.parse_intents()
-    assistant.load_model('chatbot_model.pth', 'model_dimensions.json')
+        assistant.save_model('chatbot_model.pth', 'model_dimensions.json')  
 
     while True:
         message = input("You: ")
